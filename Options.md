@@ -3,8 +3,24 @@
 
 **Quick show / hide:** will also toggle the display of image data, but only when held down. So if the state before pressing this shortcut is off, it will then be on while the key combination is held down and then off when released. To disable this shortcut, focus the text field and press Escape.
 
-## Data Display
+## Options
 **Minimum Resolution:** Images, on the page, smaller than either the minimum width or height will not get or show image data. So if the minimum is 0x40, 18x20 will be blocked, but 18x42 will be shown.
+
+## Data JSON
+The data JSON text area is a JSON array composed of image data identifier strings in the user's desired display order. All values that do not match one of these values will be displayed as text including unicode characters. If you want the old separator for the scaled resolution it is this unicode character `\u2922`. The following is all of the case-sensitive data identifiers and what they display:
+* `width` - width of the image file in pixels
+* `height` - height of the image file in pixels
+* `scaledWidth` - width of the image on the webpage in pixels
+* `scaledHeight` - height of the image on the webpage in pixels
+* `pixels` - total number of pixels in the image (i.e. width * height)
+* `name` - file name
+* `extension` - file type. Read from the file name; may be incorrect or missing (e.g. image.svg.png)
+* `size` - file size (nothing will be displayed on the options page preview)(**requires header request**)
+* `modified` - when the image file was last modified (nothing will be displayed on the options page preview)(**requires header request**)
+* `mime` - mime type. More accurate than extension but **requires header request**
+* `domain` - domain of the server the file is hosted on
+* `alt` - alternative text. Used by screen readers to describe the image
+* `br` - adds a line break / newline / a \<br\> element
 
 ## Custom CSS
 * [Learn CSS](https://developer.mozilla.org/en-US/docs/Learn/CSS/First_steps)
