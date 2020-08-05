@@ -1,7 +1,12 @@
 ## Keyboard Shortcuts
-**Toggle add-on:** will toggle the display of image data on all pages like the browser toolbar button. This is a command/extension shortcut, to edit go to `about:addons > click the gear icon (in the top right) > Manage Extension Shortcuts`
+**Toggle extension:** will toggle the display of image data on all pages like the toolbar button. 
 
-**Quick show / hide:** will also toggle the display of image data, but only when held down. So if the state before pressing this shortcut is off, it will then be on while the key combination is held down and then off when released. To disable this shortcut, focus the text field and press Escape.
+This is a command/extension shortcut, to edit:
+
+* In Firefox go to `about:addons > gear icon (top right) > Manage Extension Shortcuts`
+* In Chrome go to `chrome://extensions/shortcuts`
+
+**Quick toggle:** will also toggle the display of image data, but only when held down. So if the state before pressing this shortcut is off, it will then be on while the key combination is held down and then off when released. To disable this shortcut, focus the text field and press Escape.
 
 ## Options
 **Minimum Resolution:** Images, on the page, smaller than either the minimum width or height will not get or show image data. So if the minimum is 0x40, 18x20 will be blocked, but 18x42 will be shown.
@@ -15,12 +20,14 @@ The data JSON text area is a JSON array composed of image data identifier string
 * `pixels` - total number of pixels in the image (i.e. width * height)
 * `name` - file name
 * `extension` - file type. Read from the file name; may be incorrect or missing (e.g. image.svg.png)
-* `size` - file size (nothing will be displayed on the options page preview)(**requires header request**)
-* `modified` - when the image file was last modified (nothing will be displayed on the options page preview)(**requires header request**)
-* `mime` - mime type. More accurate than extension but **requires header request**
+* `size`<sup>h</sup> - file size
+* `modified`<sup>h</sup> - when the image file was last modified
+* `mime`<sup>h</sup> - mime type. More accurate than extension
 * `domain` - domain of the server the file is hosted on
 * `alt` - alternative text. Used by screen readers to describe the image
 * `br` - adds a line break / newline / a \<br\> element
+
+<sup>h</sup> requires header request, and may be wrong or empty on the options page preview
 
 ## Custom CSS
 * [Learn CSS](https://developer.mozilla.org/en-US/docs/Learn/CSS/First_steps)
