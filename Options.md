@@ -12,18 +12,19 @@ This is a command/extension shortcut, to edit:
 **Minimum Resolution:** Images, on the page, smaller than either the minimum width or height will not get or show image data. So if the minimum is 0x40, 18x20 will be blocked, but 18x42 will be shown.
 
 ## Data JSON
-The data JSON text area is a JSON array composed of image data identifier strings in the user's desired display order. All values that do not match one of these values will be displayed as text including unicode characters. If you want the old separator for the scaled resolution it is this unicode character `\u2922`. The following is all of the case-sensitive data identifiers and what they display:
+The data JSON text area is a JSON array composed of image data identifier strings in the user's desired display order. All values that do not match one of these values will be displayed as text including unicode characters. If you want the old separator for the scaled resolution it is this unicode character `\u2922`. If the text entered is not valid JSON, the border of the text area will turn red. The following is all of the case-sensitive data identifiers and what they display:
 * `width` - width of the image file in pixels
 * `height` - height of the image file in pixels
 * `scaledWidth` - width of the image on the webpage in pixels
 * `scaledHeight` - height of the image on the webpage in pixels
 * `pixels` - total number of pixels in the image (i.e. width * height)
 * `name` - file name
-* `extension` - file type. Read from the file name; may be incorrect or missing (e.g. image.svg.png)
-* `size`<sup>h</sup> - file size
+* `extension` - file type. Read from the file's URL; may be incorrect or missing (e.g. image.svg.png)
+* `perfSize` - file size using the Performance API. Faster and does not use header request
+* `size`<sup>h</sup> - file size (content-length: header value)
 * `modified`<sup>h</sup> - when the image file was last modified
 * `mime`<sup>h</sup> - mime type. More accurate than extension
-* `domain` - domain of the server the file is hosted on
+* `domain` - domain name of the server the file is hosted on
 * `alt` - alternative text. Used by screen readers to describe the image
 * `br` - adds a line break / newline / a \<br\> element
 
@@ -40,7 +41,7 @@ The follow cursor and tool tip position modes can be constrained to follow a sin
 
 ### [Transitions](https://developer.mozilla.org/en-US/docs/Web/CSS/transition)
 
-When image data is shown or hidden, the visibility and opacity css properties are set; allowing for smooth transitions. The initial fade in won't work unless the Display delay option is set above 0.
+When image data is shown or hidden, the visibility and opacity CSS properties are set; allowing for smooth transitions. The initial fade in won't work unless the Display delay option is set above 0.
 
 Example 800 millisecond fade in and out
 
